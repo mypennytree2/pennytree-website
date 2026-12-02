@@ -21,6 +21,7 @@ import PersonalVaultTerms from "./pages/PersonalVaultTerms";
 import ReferralTerms from "./pages/ReferralTerms";
 import LoanTerms from "./pages/LoanTerms";
 import TargetSavingsTerms from "./pages/TargetSavingsTerms";
+import PosTerms from "./pages/PosTerms";
 import GuarantorForm from "./pages/GuarantorForm";
 import NotFound from "./pages/NotFound";
 
@@ -55,6 +56,7 @@ const App = () => (
           <Route path="/referall-terms" element={<ReferralTerms />} />
           <Route path="/loan-terms" element={<LoanTerms />} />
           <Route path="/target-savings-terms" element={<TargetSavingsTerms />} />
+          <Route path="/pos-terms" element={<PosTerms />} />
           <Route path="/guarantor/:token" element={<GuarantorForm />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
