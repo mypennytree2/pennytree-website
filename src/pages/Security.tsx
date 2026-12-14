@@ -40,14 +40,14 @@ const Security = () => {
 
       {/* Hero */}
       <section className="pt-28 pb-16 md:pt-36 md:pb-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-background"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-cream-brand/60 via-background to-background"></div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-              <Shield className="h-8 w-8 text-primary" />
+            <div className="w-16 h-16 bg-accent rounded-2xl flex items-center justify-center mx-auto mb-6">
+              <Shield className="h-8 w-8 text-brand" />
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
-              Security & <span className="text-primary">Compliance</span>
+            <h1 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-foreground mb-6 leading-[1.05]">
+              Security & <span className="text-brand">Compliance</span>
             </h1>
             <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
               Your financial security is our top priority. Licensed, regulated, and built with bank-grade protection.
@@ -61,9 +61,9 @@ const Security = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
             {securityFeatures.map((feature, i) => (
-              <Card key={i} className="border border-border rounded-2xl hover:border-primary/30 transition-all">
+              <Card key={i} className="border border-border rounded-2xl hover:border-foreground/15 transition-all">
                 <CardContent className="p-8">
-                  <div className="w-14 h-14 bg-primary/10 rounded-xl flex items-center justify-center mb-5 text-primary">
+                  <div className="w-14 h-14 bg-accent rounded-xl flex items-center justify-center mb-5 text-brand">
                     {feature.icon}
                   </div>
                   <h3 className="text-xl font-semibold text-foreground mb-3">{feature.title}</h3>
@@ -76,22 +76,21 @@ const Security = () => {
       </section>
 
       {/* Dark Authority Section */}
-      <section className="py-20 bg-foreground relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent"></div>
+      <section className="py-20 bg-band text-band-foreground relative overflow-hidden">
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-background mb-4">Regulatory Compliance</h2>
-            <p className="text-background/60">Licensed and regulated by Nigerian financial authorities</p>
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-band-foreground mb-4">Regulatory Compliance</h2>
+            <p className="text-band-foreground/60">Licensed and regulated by Nigerian financial authorities</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             {complianceItems.map((item, i) => (
-              <div key={i} className="bg-background/5 border border-background/10 rounded-2xl p-6 text-center backdrop-blur-sm">
-                <FileCheck className="h-10 w-10 text-primary mx-auto mb-4" />
-                <span className="inline-block bg-primary/20 text-primary text-xs font-semibold px-3 py-1 rounded-full mb-3">
+              <div key={i} className="bg-band-foreground/5 border border-band-foreground/10 rounded-2xl p-6 text-center backdrop-blur-sm">
+                <FileCheck className="h-10 w-10 text-band-cream mx-auto mb-4" />
+                <span className="inline-block bg-band-cream text-[hsl(0_0%_7%)] text-xs font-semibold px-3 py-1 rounded-full mb-3">
                   {item.badge}
                 </span>
-                <h3 className="font-semibold text-background mb-2 text-sm">{item.title}</h3>
-                <p className="text-xs text-background/50">{item.description}</p>
+                <h3 className="font-semibold text-band-foreground mb-2 text-sm">{item.title}</h3>
+                <p className="text-xs text-band-foreground/60">{item.description}</p>
               </div>
             ))}
           </div>

@@ -17,7 +17,7 @@ const Section = ({
   <div
     className={
       highlight
-        ? 'policy bg-primary/5 rounded-2xl p-8 shadow-lg border-2 border-primary/30'
+        ? 'policy bg-accent/50 rounded-2xl p-8 shadow-lg border-2 border-foreground/15'
         : 'policy bg-white rounded-2xl p-8 shadow-lg border border-gray-100'
     }
   >
@@ -349,9 +349,9 @@ const LoanTerms = () => {
               <p>
                 Questions about these Loan Terms, or about a specific Loan, can be directed to PennyTree support through the
                 app&apos;s Live Chat, by email at{' '}
-                <a href="mailto:support@mypennytree.com" className="text-primary hover:underline">support@mypennytree.com</a>,
+                <a href="mailto:support@mypennytree.com" className="text-brand hover:underline">support@mypennytree.com</a>,
                 or by phone at{' '}
-                <a href="tel:+2348152846097" className="text-primary hover:underline">+234 815 284 6097</a>.
+                <a href="tel:+2348152846097" className="text-brand hover:underline">+234 815 284 6097</a>.
               </p>
             </Section>
 

@@ -21,11 +21,11 @@ const Bullets = ({ items }: { items: React.ReactNode[] }) => (
 );
 
 const Mail = ({ to }: { to: string }) => (
-  <a href={`mailto:${to}`} className="text-primary hover:underline">{to}</a>
+  <a href={`mailto:${to}`} className="text-brand hover:underline">{to}</a>
 );
 
 const Phone = () => (
-  <a href="tel:+2348152846097" className="text-primary hover:underline">+234 815 284 6097</a>
+  <a href="tel:+2348152846097" className="text-brand hover:underline">+234 815 284 6097</a>
 );
 
 const scheduleOne: [string, string][] = [

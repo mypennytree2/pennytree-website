@@ -216,9 +216,9 @@ const ReferralTerms = () => {
               <p>
                 Questions about the Program, a specific Referral, or a Bonus can be directed to PennyTree support through the
                 app&apos;s Live Chat, by email at{' '}
-                <a href="mailto:support@mypennytree.com" className="text-primary hover:underline">support@mypennytree.com</a>,
+                <a href="mailto:support@mypennytree.com" className="text-brand hover:underline">support@mypennytree.com</a>,
                 or by phone at{' '}
-                <a href="tel:+2348152846097" className="text-primary hover:underline">+234 815 284 6097</a>.
+                <a href="tel:+2348152846097" className="text-brand hover:underline">+234 815 284 6097</a>.
               </p>
             </Section>
           </div>

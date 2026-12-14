@@ -10,7 +10,7 @@ import ariyoImage from "@/assets/ariyo-raji.png";
 import dapoImage from "@/assets/dapo-adekolu.jpeg";
 import moyosoreImage from "@/assets/moyosore-azeez.png";
 import tobiImage from "@/assets/tobi-akinbiyi.png";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/pennytree-logo.png";
 const Business = () => {
   const coreValues = [{
     icon: <Target className="h-8 w-8" />,
@@ -89,9 +89,9 @@ const Business = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center animate-fade-in">
             <div className="w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-primary">
-              <img src={logo} alt="PennyTree Technologies Logo" className="w-16 h-16 object-contain" />
+              <img src={logo} alt="PennyTree Technologies Logo" className="w-14 h-16 object-contain dark:invert" />
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
+            <h1 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-foreground mb-6 leading-[1.05]">
               About{" "}
               <span className="text-gradient">PennyTree Technologies</span>
             </h1>
@@ -111,7 +111,7 @@ const Business = () => {
       <section className="py-16 bg-gradient-subtle">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-foreground mb-4">
               Vision, Mission & Core Values
             </h2>
             <p className="text-xl text-muted-foreground">
@@ -143,7 +143,7 @@ const Business = () => {
       <section className="py-16 bg-gradient-subtle">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-foreground mb-4">
               Meet our leadership team
             </h2>
             <p className="text-xl text-muted-foreground">
@@ -154,7 +154,7 @@ const Business = () => {
             {teamMembers.map((member, index) => <Card key={index} className="glass-card glow-on-hover border-card-border rounded-md p-6 transition-all duration-300">
                 <CardContent className="p-0 text-center">
                   {/* Profile Picture */}
-                  <div className="w-40 h-40 rounded-full mx-auto mb-6 overflow-hidden border-4 border-primary/20 shadow-lg">
+                  <div className="w-40 h-40 rounded-full mx-auto mb-6 overflow-hidden border-4 border-foreground/15 shadow-lg">
                     {member.image ? (
                       <img 
                         src={member.image} 
@@ -162,7 +162,7 @@ const Business = () => {
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <div className="w-full h-full bg-primary/10 flex items-center justify-center text-primary text-4xl font-bold">
+                      <div className="w-full h-full bg-accent flex items-center justify-center text-brand text-4xl font-bold">
                         {member.name.split(' ').map(n => n[0]).join('')}
                       </div>
                     )}
@@ -173,7 +173,7 @@ const Business = () => {
                   <h3 className="text-xl font-semibold text-foreground mb-2">
                     {member.name}
                   </h3>
-                  <p className="text-primary font-medium mb-4">
+                  <p className="text-brand font-medium mb-4">
                     {member.role}
                   </p>
                   <p className="text-muted-foreground leading-relaxed text-sm">
@@ -189,7 +189,7 @@ const Business = () => {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-foreground mb-6">
               Building the future together
             </h2>
             <p className="text-xl text-muted-foreground mb-8">
@@ -198,15 +198,15 @@ const Business = () => {
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
               <div className="text-center">
-                <div className="text-4xl font-bold text-primary mb-2">100+</div>
+                <div className="text-4xl font-bold text-brand mb-2">100+</div>
                 <p className="text-muted-foreground">Years Combined Experience</p>
               </div>
               <div className="text-center">
-                <div className="text-4xl font-bold text-primary mb-2">6</div>
+                <div className="text-4xl font-bold text-brand mb-2">6</div>
                 <p className="text-muted-foreground">Leadership Experts</p>
               </div>
               <div className="text-center">
-                <div className="text-4xl font-bold text-primary mb-2">100%</div>
+                <div className="text-4xl font-bold text-brand mb-2">100%</div>
                 <p className="text-muted-foreground">Committed to Excellence</p>
               </div>
             </div>
@@ -218,7 +218,7 @@ const Business = () => {
       <section className="py-16 bg-gradient-subtle">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-foreground mb-6">
               Ready to join our journey?
             </h2>
             <p className="text-xl text-muted-foreground mb-8">

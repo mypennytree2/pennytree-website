@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Loader2, CheckCircle2, AlertCircle, Upload, User, Check } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/pennytree-logo.png";
 import SmileLiveness, { resolveSmileConfig } from "@/components/guarantor/SmileLiveness";
 import {
   GuarantorApiError,

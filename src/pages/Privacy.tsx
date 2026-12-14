@@ -10,7 +10,7 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 );
 
 const Callout = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div className="bg-primary/5 border-l-4 border-primary rounded-r-xl p-6 my-6">
+  <div className="bg-accent/50 border-l-4 border-primary rounded-r-xl p-6 my-6">
     <p className="font-semibold text-foreground mb-2">{title}</p>
     <div className="text-muted-foreground text-sm">{children}</div>
   </div>
@@ -231,8 +231,8 @@ const Privacy = () => {
 
             <Section title="16. Contact Us">
               <Callout title="Data Protection Officer – PennyTree Technologies Business Limited">
-                Email: <a href="mailto:ops@mypennytree.com" className="text-primary hover:underline">ops@mypennytree.com</a><br />
-                General enquiries: <a href="mailto:support@mypennytree.com" className="text-primary hover:underline">support@mypennytree.com</a><br />
+                Email: <a href="mailto:ops@mypennytree.com" className="text-brand hover:underline">ops@mypennytree.com</a><br />
+                General enquiries: <a href="mailto:support@mypennytree.com" className="text-brand hover:underline">support@mypennytree.com</a><br />
                 Address: Victoria Island, Lagos, Nigeria<br />
                 Website: www.mypennytree.com
               </Callout>

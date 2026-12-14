@@ -48,7 +48,7 @@ const Investors = () => {
             <div className="w-20 h-20 bg-gradient-primary rounded-2xl flex items-center justify-center mx-auto mb-8 shadow-primary">
               <TrendingUp className="h-10 w-10 text-primary-foreground" />
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
+            <h1 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-foreground mb-6 leading-[1.05]">
               Built for scale,{" "}
               <span className="text-gradient">governed for safety</span>
             </h1>
@@ -64,7 +64,7 @@ const Investors = () => {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+            <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-foreground mb-4">
               Investment Highlights
             </h2>
             <p className="text-xl text-muted-foreground">
@@ -94,11 +94,11 @@ const Investors = () => {
             <Card className="glass-card glow-on-hover border-card-border p-8">
               <CardContent className="p-0">
                 <div className="text-center mb-8">
-                  <div className="inline-flex items-center space-x-2 bg-primary/10 text-primary px-4 py-2 rounded-full mb-4">
+                  <div className="inline-flex items-center space-x-2 bg-accent text-brand px-4 py-2 rounded-full mb-4">
                     <Target className="h-4 w-4" />
                     <span className="font-semibold">Debt Fundraising Opportunity</span>
                   </div>
-                  <h2 className="text-3xl font-bold text-foreground mb-4">
+                  <h2 className="text-3xl font-semibold tracking-[-0.03em] text-foreground mb-4">
                     ₦200 Million Debt Raise
                   </h2>
                   <p className="text-muted-foreground">
@@ -135,7 +135,7 @@ const Investors = () => {
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground mb-4">
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-foreground mb-4">
               Key Performance Metrics
             </h2>
           </div>

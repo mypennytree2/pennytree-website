@@ -19,7 +19,7 @@ const Section = ({
   children: React.ReactNode;
   highlight?: boolean;
 }) => (
-  <div className={`policy rounded-2xl p-8 shadow-lg ${highlight ? 'bg-primary/5 border-2 border-primary/30' : 'bg-white border border-gray-100'}`}>
+  <div className={`policy rounded-2xl p-8 shadow-lg ${highlight ? 'bg-accent/50 border-2 border-foreground/15' : 'bg-white border border-gray-100'}`}>
     <h6 className="text-xl font-semibold text-foreground mb-4">{title}</h6>
     <div className={highlight ? 'text-foreground font-medium space-y-4' : 'text-muted-foreground space-y-4'}>{children}</div>
   </div>
@@ -291,11 +291,11 @@ const TargetSavingsTerms = () => {
                     </tr>
                     <tr className="border-b">
                       <td className="p-3 font-semibold text-foreground">Email</td>
-                      <td className="p-3"><a href="mailto:support@pennytree.ng" className="text-primary hover:underline">support@pennytree.ng</a></td>
+                      <td className="p-3"><a href="mailto:support@pennytree.ng" className="text-brand hover:underline">support@pennytree.ng</a></td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-foreground">Website</td>
-                      <td className="p-3"><a href="https://www.mypennytree.com" className="text-primary hover:underline">www.mypennytree.com</a></td>
+                      <td className="p-3"><a href="https://www.mypennytree.com" className="text-brand hover:underline">www.mypennytree.com</a></td>
                     </tr>
                   </tbody>
                 </table>
