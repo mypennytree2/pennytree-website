@@ -93,9 +93,15 @@ const Footer = () => {
               <li>No 37, Lagos Road, Epe, Lagos State</li>
             </ul>
             <div className="flex gap-4 mt-5">
-              <a href="#" className={linkCls}>Twitter</a>
-              <a href="#" className={linkCls}>LinkedIn</a>
-              <a href="#" className={linkCls}>Instagram</a>
+              <a href="https://x.com/mypennytree" target="_blank" rel="noopener noreferrer" className={linkCls}>
+                X (Twitter)
+              </a>
+              <a href="https://www.linkedin.com/company/pennytree-service/" target="_blank" rel="noopener noreferrer" className={linkCls}>
+                LinkedIn
+              </a>
+              <a href="https://www.instagram.com/mypennytree" target="_blank" rel="noopener noreferrer" className={linkCls}>
+                Instagram
+              </a>
             </div>
           </div>
         </div>
