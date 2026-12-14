@@ -73,13 +73,15 @@ const features = [
   { icon: <Dices className="h-5 w-5" />, title: "Spin & Win", description: "3 free spins every day. Win up to ₦777, paid straight to your wallet.", href: "/spin-and-win" },
 ];
 
+// Positioned against the phone itself: left cards sit just outside its left edge,
+// right cards just outside its right edge, so the group stays centred.
 const floatingCards = [
-  { icon: <Send className="h-4 w-4" />, label: "Send Money", sub: "Instant Transfer", pos: "top-[4%] left-[-2%]", delay: 0 },
-  { icon: <TrendingUp className="h-4 w-4" />, label: "Earn Interest", sub: "Up to 23% PA", pos: "top-[16%] right-[-4%]", delay: 0.6 },
-  { icon: <Briefcase className="h-4 w-4" />, label: "Business Account", sub: "For SMEs", pos: "top-[46%] left-[-4%]", delay: 0.9 },
-  { icon: <UserPlus className="h-4 w-4" />, label: "Personal Account", sub: "Get Started", pos: "top-[56%] right-[-6%]", delay: 1.5 },
-  { icon: <Lock className="h-4 w-4" />, label: "Vault Savings", sub: "Multi-Currency", pos: "bottom-[10%] left-[0%]", delay: 1.2 },
-  { icon: <Receipt className="h-4 w-4" />, label: "Bills Payment", sub: "All-in-One", pos: "bottom-[2%] right-[-4%]", delay: 0.3 },
+  { icon: <Send className="h-4 w-4" />, label: "Send Money", sub: "Instant Transfer", pos: "top-[5%] right-[calc(100%+2.5rem)]", delay: 0 },
+  { icon: <Briefcase className="h-4 w-4" />, label: "Business Account", sub: "For SMEs", pos: "top-[45%] right-[calc(100%+2rem)]", delay: 0.9 },
+  { icon: <Lock className="h-4 w-4" />, label: "Vault Savings", sub: "Multi-Currency", pos: "top-[74%] right-[calc(100%+2.25rem)]", delay: 1.2 },
+  { icon: <TrendingUp className="h-4 w-4" />, label: "Earn Interest", sub: "Up to 23% PA", pos: "top-[17%] left-[calc(100%+0.5rem)] 2xl:left-[calc(100%+1.5rem)]", delay: 0.6 },
+  { icon: <UserPlus className="h-4 w-4" />, label: "Personal Account", sub: "Get Started", pos: "top-[57%] left-[calc(100%-1.25rem)] 2xl:left-[calc(100%+0.75rem)]", delay: 1.5 },
+  { icon: <Receipt className="h-4 w-4" />, label: "Bills Payment", sub: "All-in-One", pos: "top-[85%] left-[calc(100%+0.25rem)] 2xl:left-[calc(100%+1.25rem)]", delay: 0.3 },
 ];
 
 const Home = () => {
@@ -91,7 +93,7 @@ const Home = () => {
       <section className="relative overflow-hidden bg-cream-wash pt-28 pb-20 md:pt-32 md:pb-24">
         <div className="absolute inset-0 data-grid opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
         <div className="container mx-auto px-4 lg:px-9 relative">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[1fr_1.15fr] gap-16 items-center">
             <motion.div initial="hidden" animate="visible" variants={stagger}>
               <motion.h1
                 variants={fadeInUp}
@@ -136,39 +138,41 @@ const Home = () => {
               </motion.div>
             </motion.div>
 
-            {/* Phone */}
+            {/* Phone, centred in its column with the cards around it */}
             <motion.div
-              className="relative flex justify-center lg:justify-end lg:pr-16 py-6"
-              initial={{ opacity: 0, x: 48 }}
-              animate={{ opacity: 1, x: 0 }}
+              className="flex justify-center py-6"
+              initial={{ opacity: 0, y: 32 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease }}
             >
-              <motion.div
-                className="relative z-[1]"
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              >
-                <div className="w-[270px] md:w-[300px] rounded-[2.8rem] bg-[hsl(0_0%_9%)] p-[10px] shadow-xl">
-                  <div className="rounded-[2.2rem] overflow-hidden bg-background">
-                    <img src={appScreenLight} alt="PennyTree Technologies App" className="w-full h-auto block dark:hidden" />
-                    <img src={appScreenDark} alt="PennyTree Technologies App" className="w-full h-auto hidden dark:block" />
-                  </div>
-                </div>
-              </motion.div>
-              {floatingCards.map((c) => (
+              <div className="relative">
                 <motion.div
-                  key={c.label}
-                  className={`absolute ${c.pos} z-[2] hidden md:flex items-center gap-2.5 bg-card border border-border rounded-2xl px-3.5 py-2.5 shadow-lg`}
-                  animate={{ y: [0, -8, 0] }}
-                  transition={{ duration: 4 + c.delay, repeat: Infinity, ease: "easeInOut", delay: c.delay }}
+                  className="relative z-[1]"
+                  animate={{ y: [0, -10, 0] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
                 >
-                  <div className="w-8 h-8 rounded-full bg-accent text-foreground flex items-center justify-center">{c.icon}</div>
-                  <div>
-                    <p className="text-[13px] font-semibold text-foreground leading-tight">{c.label}</p>
-                    <p className="text-[11px] text-muted-foreground">{c.sub}</p>
+                  <div className="w-[270px] md:w-[300px] xl:w-[280px] 2xl:w-[300px] rounded-[2.8rem] bg-[hsl(0_0%_9%)] p-[10px] shadow-xl">
+                    <div className="rounded-[2.2rem] overflow-hidden bg-background">
+                      <img src={appScreenLight} alt="PennyTree Technologies App" className="w-full h-auto block dark:hidden" />
+                      <img src={appScreenDark} alt="PennyTree Technologies App" className="w-full h-auto hidden dark:block" />
+                    </div>
                   </div>
                 </motion.div>
-              ))}
+                {floatingCards.map((c) => (
+                  <motion.div
+                    key={c.label}
+                    className={`absolute ${c.pos} z-[2] hidden xl:flex items-center gap-2.5 whitespace-nowrap bg-card border border-border rounded-2xl px-3.5 py-2.5 shadow-lg`}
+                    animate={{ y: [0, -8, 0] }}
+                    transition={{ duration: 4 + c.delay, repeat: Infinity, ease: "easeInOut", delay: c.delay }}
+                  >
+                    <div className="w-8 h-8 rounded-full bg-accent text-foreground flex items-center justify-center">{c.icon}</div>
+                    <div>
+                      <p className="text-[13px] font-semibold text-foreground leading-tight">{c.label}</p>
+                      <p className="text-[11px] text-muted-foreground">{c.sub}</p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
             </motion.div>
           </div>
         </div>
