@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/pennytree-logo.png";
 
 const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.pennysafe.pennytree&pcampaignid=web_share";

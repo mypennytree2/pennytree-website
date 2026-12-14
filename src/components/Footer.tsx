@@ -1,91 +1,111 @@
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import logo from "@/assets/logo.png";
+import logoWhite from "@/assets/pennytree-logo-white.png";
+
+const products = [
+  { name: "Send & Receive", href: "/send-receive" },
+  { name: "Accounts", href: "/accounts" },
+  { name: "Multi-Currency Vaults", href: "/vault" },
+  { name: "Target Savings", href: "/target-savings" },
+  { name: "Spin & Win", href: "/spin-and-win" },
+  { name: "Loans", href: "/loans" },
+  { name: "Invoice Discounting", href: "/invoice-discounting" },
+];
+
+const company = [
+  { name: "About Us", href: "/about" },
+  { name: "Security", href: "/security" },
+  { name: "Investors", href: "/investors" },
+  { name: "Terms & Conditions", href: "/terms" },
+  { name: "Privacy Policy", href: "/privacy" },
+  { name: "Loan Terms", href: "/loan-terms" },
+  { name: "Target Savings Terms", href: "/target-savings-terms" },
+  { name: "Referral Terms", href: "/referall-terms" },
+  { name: "POS Terms", href: "/pos-terms" },
+];
+
+const linkCls = "text-sm text-band-foreground/60 hover:text-band-foreground transition-colors";
+const pillCls =
+  "inline-flex items-center h-9 px-5 rounded-full bg-band-cream text-band text-sm font-semibold hover:bg-band-cream/85 transition-colors";
 
 const Footer = () => {
   return (
-    <footer className="bg-foreground text-background/80">
-      <div className="container mx-auto px-4 py-16">
+    <footer className="bg-band text-band-foreground">
+      <div className="container mx-auto px-4 lg:px-9 pt-16 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Brand */}
-          <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              <img src={logo} alt="PennyTree Technologies Logo" className="w-8 h-8 object-contain" />
-              <span className="text-xl font-bold text-background">PennyTree Technologies</span>
-            </div>
-            <p className="text-sm leading-relaxed text-background/60">
-              A modern financial platform for payments, savings, business accounts, and investment opportunities. Licensed by SEC.
+          <div className="space-y-5">
+            <Link to="/" className="flex items-center gap-2.5">
+              <img src={logoWhite} alt="PennyTree Technologies Logo" className="w-7 h-8 object-contain" />
+              <span className="font-display text-xl font-bold tracking-tight">PennyTree Technologies</span>
+            </Link>
+            <p className="text-sm leading-relaxed text-band-foreground/70 max-w-xs">
+              A modern financial platform for payments, savings, business accounts, and investment opportunities.
+              Licensed and regulated by the CBN.
             </p>
             <div className="flex gap-3">
-              <Button size="sm" className="bg-primary text-foreground hover:bg-primary/90 rounded-full font-semibold px-5 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/30 transition-all duration-300" asChild>
-                <a href="/download" target="_blank" rel="noopener noreferrer">
-                  App Store
-                </a>
-              </Button>
-              <Button size="sm" className="bg-primary text-foreground hover:bg-primary/90 rounded-full font-semibold px-5 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/30 transition-all duration-300" asChild>
-                <a href="/download" target="_blank" rel="noopener noreferrer">
-                  Google Play
-                </a>
-              </Button>
+              <Link to="/download" className={pillCls}>
+                App Store
+              </Link>
+              <Link to="/download" className={pillCls}>
+                Google Play
+              </Link>
             </div>
           </div>
 
-          {/* Products */}
           <div>
-            <h3 className="font-semibold text-background mb-4">Products</h3>
-            <ul className="space-y-2.5">
-              <li><Link to="/send-receive" className="text-sm text-background/60 hover:text-primary transition-colors">Send & Receive</Link></li>
-              <li><Link to="/accounts" className="text-sm text-background/60 hover:text-primary transition-colors">Accounts</Link></li>
-              <li><Link to="/vault" className="text-sm text-background/60 hover:text-primary transition-colors">Multi-Currency Vaults</Link></li>
-              <li><Link to="/loans" className="text-sm text-background/60 hover:text-primary transition-colors">Loans</Link></li>
-              <li><Link to="/invoice-discounting" className="text-sm text-background/60 hover:text-primary transition-colors">Invoice Discounting</Link></li>
+            <h3 className="font-semibold mb-5">Products</h3>
+            <ul className="space-y-3">
+              {products.map((l) => (
+                <li key={l.name}>
+                  <Link to={l.href} className={linkCls}>
+                    {l.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Company */}
           <div>
-            <h3 className="font-semibold text-background mb-4">Company</h3>
-            <ul className="space-y-2.5">
-              <li><Link to="/about" className="text-sm text-background/60 hover:text-primary transition-colors">About Us</Link></li>
-              <li><Link to="/security" className="text-sm text-background/60 hover:text-primary transition-colors">Security</Link></li>
-              <li><Link to="/investors" className="text-sm text-background/60 hover:text-primary transition-colors">Investors</Link></li>
-              <li><Link to="/terms" className="text-sm text-background/60 hover:text-primary transition-colors">Terms & Conditions</Link></li>
-              <li><Link to="/policy" className="text-sm text-background/60 hover:text-primary transition-colors">Privacy Policy</Link></li>
-              <li><Link to="/loan-terms" className="text-sm text-background/60 hover:text-primary transition-colors">Loan Terms</Link></li>
-              <li><Link to="/target-savings-terms" className="text-sm text-background/60 hover:text-primary transition-colors">Target Savings Terms</Link></li>
-              <li><Link to="/referall-terms" className="text-sm text-background/60 hover:text-primary transition-colors">Referral Terms</Link></li>
-              <li><Link to="/pos-terms" className="text-sm text-background/60 hover:text-primary transition-colors">POS Terms</Link></li>
+            <h3 className="font-semibold mb-5">Company</h3>
+            <ul className="space-y-3">
+              {company.map((l) => (
+                <li key={l.name}>
+                  <Link to={l.href} className={linkCls}>
+                    {l.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
-            <h3 className="font-semibold text-background mb-4">Contact</h3>
-            <ul className="space-y-2.5 text-sm text-background/60">
+            <h3 className="font-semibold mb-5">Contact</h3>
+            <ul className="space-y-3 text-sm text-band-foreground/60">
               <li>
-                <a href="mailto:support@mypennytree.com" className="hover:text-primary transition-colors">
+                <a href="mailto:support@mypennytree.com" className="hover:text-band-foreground transition-colors">
                   support@mypennytree.com
                 </a>
               </li>
               <li>
-                <a href="tel:+2348152846097" className="hover:text-primary transition-colors">
+                <a href="tel:+2348152846097" className="hover:text-band-foreground transition-colors">
                   +234 815 284 6097
                 </a>
               </li>
-              <li>7th Floor, Plot 634, Adeyemo Alakija Street, Victoria Island, Lagos, Nigeria.</li>
+              <li>No 37, Lagos Road, Epe, Lagos State</li>
             </ul>
-            <div className="flex space-x-4 mt-4">
-              <a href="#" className="text-background/60 hover:text-primary transition-colors text-sm">Twitter</a>
-              <a href="#" className="text-background/60 hover:text-primary transition-colors text-sm">LinkedIn</a>
-              <a href="#" className="text-background/60 hover:text-primary transition-colors text-sm">Instagram</a>
+            <div className="flex gap-4 mt-5">
+              <a href="#" className={linkCls}>Twitter</a>
+              <a href="#" className={linkCls}>LinkedIn</a>
+              <a href="#" className={linkCls}>Instagram</a>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-background/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-background/40">© {new Date().getFullYear()} PennyTree Technologies. All rights reserved.</p>
-          <p className="text-xs text-background/30">
-            Licensed by Securities and Exchange Commission of Nigeria 
+        <div className="border-t border-band-foreground/10 mt-14 pt-8 flex flex-col md:flex-row justify-between gap-3">
+          <p className="text-sm text-band-foreground/50">
+            © {new Date().getFullYear()} PennyTree Technologies. All rights reserved.
+          </p>
+          <p className="text-sm text-band-foreground/50">
+            Powered by Penn Microfinance Bank. Licensed and regulated by the Central Bank of Nigeria.
           </p>
         </div>
       </div>

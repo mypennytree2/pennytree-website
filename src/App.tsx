@@ -23,6 +23,8 @@ import LoanTerms from "./pages/LoanTerms";
 import TargetSavingsTerms from "./pages/TargetSavingsTerms";
 import PosTerms from "./pages/PosTerms";
 import GuarantorForm from "./pages/GuarantorForm";
+import TargetSavings from "./pages/TargetSavings";
+import SpinAndWin from "./pages/SpinAndWin";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -40,6 +42,8 @@ const App = () => (
           <Route path="/send-receive" element={<SendReceive />} />
           <Route path="/accounts" element={<Accounts />} />
           <Route path="/vault" element={<Vault />} />
+          <Route path="/target-savings" element={<TargetSavings />} />
+          <Route path="/spin-and-win" element={<SpinAndWin />} />
           <Route path="/loans" element={<ProductLoans />} />
           <Route path="/products/loans" element={<ProductLoans />} />
           <Route path="/invoice-discounting" element={<InvoiceDiscounting />} />

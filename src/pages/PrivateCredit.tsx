@@ -4,7 +4,7 @@ import {
   Shield, CheckCircle, Lock, PlusCircle, Menu, X,
   ArrowDown, ArrowUp, Clock, DollarSign, ChevronDown
 } from "lucide-react";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/pennytree-logo.png";
 
 /* ─── Intersection Observer Hook ─── */
 function useInView(options?: IntersectionObserverInit) {
@@ -21,11 +21,12 @@ function useInView(options?: IntersectionObserverInit) {
 }
 
 /* ─── Shared Styles ─── */
-const font = { serif: "font-['DM_Serif_Display']", body: "font-['Outfit']", mono: "font-['JetBrains_Mono']" };
+/* New brand: Manrope headings, Inter body; cream, ink and muted indigo. */
+const font = { serif: "font-display tracking-[-0.03em]", body: "font-sans", mono: "font-mono" };
 const colors = {
-  ink: "#0a0f1a", paper: "#f8f7f4", cream: "#f0ede6", sage: "#2d6a4f", sageLight: "#40916c",
-  sageMuted: "rgba(45,106,79,0.08)", gold: "#c9a227", goldLight: "#e2c44f", slate: "#4a5568",
-  mist: "#e8e5de", redSoft: "#c0392b",
+  ink: "#121212", paper: "#FBF8F2", cream: "#EFE4D2", sage: "#4F529C", sageLight: "#6A6DB8",
+  sageMuted: "rgba(79,82,156,0.08)", gold: "#E5DBC8", goldLight: "#F6EEDF", slate: "#57534E",
+  mist: "#E5DBC8", redSoft: "#c0392b",
 };
 
 /* ─── Coming Soon Badge ─── */
@@ -79,10 +80,10 @@ const PCNav = () => {
   const scrollTo = (href: string) => { setMobileOpen(false); document.querySelector(href)?.scrollIntoView({ behavior: "smooth" }); };
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${font.body}`}
-      style={{ backdropFilter: "blur(20px)", background: scrolled ? "rgba(248,247,244,0.92)" : "rgba(248,247,244,0.8)", boxShadow: scrolled ? "0 1px 12px rgba(0,0,0,0.08)" : "none" }}>
+      style={{ backdropFilter: "blur(20px)", background: scrolled ? "rgba(251,248,242,0.92)" : "rgba(251,248,242,0.8)", boxShadow: scrolled ? "0 1px 12px rgba(0,0,0,0.08)" : "none" }}>
       <div className="max-w-6xl mx-auto px-4 flex items-center justify-between h-16">
         <div className="flex items-center gap-2 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-          <img src={logo} alt="PennyTree Technologies Logo" className="w-8 h-8 object-contain" />
+          <img src={logo} alt="PennyTree Technologies Logo" className="w-7 h-8 object-contain" />
           <span className={`text-lg ${font.serif}`} style={{ color: colors.ink }}>PennyTree Technologies</span>
           <span className="text-[10px] font-semibold tracking-[0.15em] uppercase px-1.5 py-0.5 rounded" style={{ background: colors.sageMuted, color: colors.sage }}>Private Credit</span>
         </div>
@@ -233,7 +234,7 @@ const WalletSection = () => {
                 {txns.map((t, i) => (
                   <div key={i} className="flex items-center justify-between py-2.5 border-t" style={{ borderColor: colors.mist }}>
                     <div className="flex items-center gap-3">
-                      <div className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: t.positive ? "rgba(45,106,79,0.1)" : "rgba(192,57,43,0.1)", color: t.positive ? colors.sage : colors.redSoft }}>{t.icon}</div>
+                      <div className="w-7 h-7 rounded-full flex items-center justify-center" style={{ background: t.positive ? "rgba(79,82,156,0.1)" : "rgba(192,57,43,0.1)", color: t.positive ? colors.sage : colors.redSoft }}>{t.icon}</div>
                       <div>
                         <p className="text-xs font-medium" style={{ color: colors.ink }}>{t.label}</p>
                         <p className="text-[10px]" style={{ color: colors.slate }}>{t.date}</p>
@@ -270,7 +271,7 @@ const OpportunitiesSection = () => {
   const deals = [
     { sector: "Agriculture · Export", title: "Grain Commodity Export Facility", risk: "Band A", riskColor: colors.sage, ret: "22% p.a.", tenor: "90 Days", repay: "Bullet", collateral: "Receivables", pct: 72, raised: "₦36M", target: "₦50M" },
     { sector: "Healthcare · Distribution", title: "Pharma Inventory Finance", risk: "Band A", riskColor: colors.sage, ret: "20% p.a.", tenor: "60 Days", repay: "Bullet", collateral: "Inventory + PG", pct: 45, raised: "₦22.5M", target: "₦50M" },
-    { sector: "Manufacturing · LPO", title: "Packaging LPO Bridge Facility", risk: "Band B", riskColor: colors.gold, ret: "24% p.a.", tenor: "120 Days", repay: "Amortised", collateral: "LPO + Guarantee", pct: 88, raised: "₦44M", target: "₦50M" },
+    { sector: "Manufacturing · LPO", title: "Packaging LPO Bridge Facility", risk: "Band B", riskColor: "#8A6A2F", ret: "24% p.a.", tenor: "120 Days", repay: "Amortised", collateral: "LPO + Guarantee", pct: 88, raised: "₦44M", target: "₦50M" },
   ];
   const scrollTo = () => document.querySelector("#waitlist")?.scrollIntoView({ behavior: "smooth" });
   return (
@@ -284,7 +285,7 @@ const OpportunitiesSection = () => {
                 <div className="p-5 border-b" style={{ borderColor: colors.mist }}>
                   <p className="text-[10px] font-semibold uppercase tracking-wider mb-1" style={{ color: colors.sage }}>{d.sector}</p>
                   <h3 className={`text-base mb-2 ${font.serif}`} style={{ color: colors.ink }}>{d.title}</h3>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full" style={{ background: d.riskColor === colors.sage ? colors.sageMuted : "rgba(201,162,39,0.12)", color: d.riskColor }}>{d.risk}</span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full" style={{ background: d.riskColor === colors.sage ? colors.sageMuted : "rgba(79,82,156,0.12)", color: d.riskColor }}>{d.risk}</span>
                 </div>
                 <div className="p-5 space-y-2.5">
                   {[["Return", d.ret], ["Tenor", d.tenor], ["Repayment", d.repay], ["Collateral", d.collateral]].map(([l, v]) => (
@@ -302,7 +303,7 @@ const OpportunitiesSection = () => {
                     </div>
                   </div>
                 </div>
-                <button onClick={scrollTo} className="w-full py-3 text-sm font-semibold border-t text-center transition-colors hover:bg-[rgba(45,106,79,0.04)]" style={{ borderColor: colors.mist, color: colors.sage }}>View Deal →</button>
+                <button onClick={scrollTo} className="w-full py-3 text-sm font-semibold border-t text-center transition-colors hover:bg-[rgba(79,82,156,0.04)]" style={{ borderColor: colors.mist, color: colors.sage }}>View Deal →</button>
                 <FrostedOverlay />
               </div>
             </FadeUp>
@@ -329,7 +330,7 @@ const WhyUsSection = () => {
           {cards.map((c, i) => (
             <FadeUp key={i} delay={i * 100}>
               <div className="rounded-xl p-6 border transition-all hover:-translate-y-1 hover:bg-[rgba(255,255,255,0.06)]" style={{ background: "rgba(255,255,255,0.03)", borderColor: "rgba(255,255,255,0.1)" }}>
-                <div className="w-11 h-11 rounded-lg flex items-center justify-center mb-4" style={{ background: "rgba(201,162,39,0.15)", color: colors.gold }}>{c.icon}</div>
+                <div className="w-11 h-11 rounded-lg flex items-center justify-center mb-4" style={{ background: "rgba(79,82,156,0.15)", color: colors.gold }}>{c.icon}</div>
                 <h3 className={`text-base mb-2 ${font.serif}`} style={{ color: "#fff" }}>{c.title}</h3>
                 <p className="text-sm leading-relaxed" style={{ color: "rgba(255,255,255,0.55)" }}>{c.desc}</p>
               </div>
@@ -445,7 +446,7 @@ const PCFooter = () => {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <img src={logo} alt="PennyTree Technologies Logo" className="w-7 h-7 object-contain" />
+              <img src={logo} alt="PennyTree Technologies Logo" className="w-6 h-7 object-contain" />
               <span className={`text-base ${font.serif}`} style={{ color: colors.ink }}>PennyTree Technologies</span>
             </div>
             <p className="text-xs leading-relaxed" style={{ color: colors.slate }}>PennyTree Technologies Private Credit provides access to short-term, investment-grade debt opportunities under a structured and compliant framework.</p>
@@ -481,7 +482,7 @@ const PrivateCredit = () => (
   <div className={`min-h-screen ${font.body}`} style={{ background: colors.paper }}>
     <style>{`
       @keyframes pcFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
-      @keyframes pcPulseGlow { 0%,100%{box-shadow:0 0 8px rgba(201,162,39,0.3)} 50%{box-shadow:0 0 20px rgba(201,162,39,0.6)} }
+      @keyframes pcPulseGlow { 0%,100%{box-shadow:0 0 8px rgba(79,82,156,0.3)} 50%{box-shadow:0 0 20px rgba(79,82,156,0.6)} }
       @keyframes pcBlink { 0%,100%{opacity:1} 50%{opacity:0.3} }
     `}</style>
     <PCNav />

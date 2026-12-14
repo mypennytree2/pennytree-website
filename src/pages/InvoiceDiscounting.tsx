@@ -25,14 +25,14 @@ const InvoiceDiscounting = () => {
 
       {/* Hero */}
       <section className="pt-28 pb-16 md:pt-36 md:pb-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-background"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-cream-brand/60 via-background to-background"></div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl mx-auto text-center">
-            <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-6">
-              <FileText className="h-8 w-8 text-primary" />
+            <div className="w-16 h-16 bg-accent rounded-2xl flex items-center justify-center mx-auto mb-6">
+              <FileText className="h-8 w-8 text-brand" />
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6 leading-tight">
-              Invoice <span className="text-primary">Discounting</span>
+            <h1 className="text-4xl md:text-6xl font-semibold tracking-[-0.03em] text-foreground mb-6 leading-[1.05]">
+              Invoice <span className="text-brand">Discounting</span>
             </h1>
             <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
               Invest in vetted short-term business invoices and earn fixed returns over a defined period. SEC-regulated and professionally structured.
@@ -46,7 +46,7 @@ const InvoiceDiscounting = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div>
-              <h2 className="text-3xl font-bold text-foreground mb-6">How It Works</h2>
+              <h2 className="text-3xl font-semibold tracking-[-0.03em] text-foreground mb-6">How It Works</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
                 Invoice discounting allows users to invest in vetted short-term business invoices 
                 and earn fixed returns over a defined period. Each opportunity is professionally 
@@ -55,7 +55,7 @@ const InvoiceDiscounting = () => {
               <div className="space-y-4">
                 {benefits.map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <CheckCircle className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                    <CheckCircle className="h-5 w-5 text-brand mt-0.5 flex-shrink-0" />
                     <span className="text-muted-foreground">{item}</span>
                   </div>
                 ))}
@@ -64,13 +64,13 @@ const InvoiceDiscounting = () => {
 
             {/* Example Campaign Cards */}
             <div className="space-y-4">
-              <h2 className="text-3xl font-bold text-foreground mb-6">Example Campaigns</h2>
+              <h2 className="text-3xl font-semibold tracking-[-0.03em] text-foreground mb-6">Example Campaigns</h2>
               {campaigns.map((campaign, i) => (
                 <Card key={i} className="border border-border rounded-2xl">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-4">
                       <h3 className="font-semibold text-foreground">{campaign.name}</h3>
-                      <span className="bg-primary/10 text-primary text-sm font-semibold px-3 py-1 rounded-full">
+                      <span className="bg-accent text-brand text-sm font-semibold px-3 py-1 rounded-full">
                         {campaign.roi} ROI
                       </span>
                     </div>
@@ -101,11 +101,11 @@ const InvoiceDiscounting = () => {
       <section className="py-16 bg-muted/50">
         <div className="container mx-auto px-4 text-center">
           <div className="flex items-center justify-center gap-2 mb-4">
-            <Shield className="h-5 w-5 text-primary" />
+            <Shield className="h-5 w-5 text-brand" />
             <p className="text-sm text-muted-foreground">SEC-licensed crowdfunding platform</p>
           </div>
-          <h2 className="text-3xl font-bold text-foreground mb-6">Invest With Confidence</h2>
-          <Button size="lg" className="bg-primary hover:bg-primary-dark text-primary-foreground text-lg px-8 py-6 rounded-xl" asChild>
+          <h2 className="text-3xl font-semibold tracking-[-0.03em] text-foreground mb-6">Invest With Confidence</h2>
+          <Button size="lg" className="bg-primary hover:bg-primary/85 text-primary-foreground text-lg px-8 py-6 rounded-xl" asChild>
             <a href="/download" target="_blank" rel="noopener noreferrer">
               Available in the PennyTree Technologies App
               <ArrowRight className="h-5 w-5 ml-2" />

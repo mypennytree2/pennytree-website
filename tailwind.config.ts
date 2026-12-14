@@ -13,7 +13,21 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        display: ["Manrope", "Inter", "-apple-system", "BlinkMacSystemFont", "sans-serif"],
+      },
       colors: {
+        brand: {
+          DEFAULT: "hsl(var(--brand))",
+          soft: "hsl(var(--brand-soft))",
+        },
+        "cream-brand": "hsl(var(--cream-brand))",
+        band: {
+          DEFAULT: "hsl(var(--band))",
+          foreground: "hsl(var(--band-foreground))",
+          cream: "hsl(var(--band-cream))",
+        },
         border: "hsl(var(--border))",
         "border-dark": "hsl(var(--border-dark))",
         input: "hsl(var(--input))",

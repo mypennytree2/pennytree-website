@@ -37,7 +37,7 @@ const RateTable = ({ title, rows }: { title: string; rows: string[][] }) => (
             <tr key={i} className="border-b last:border-b-0">
               <td className="p-3">{row[0]}</td>
               <td className="p-3">{row[1]}</td>
-              <td className="p-3 font-medium text-primary">{row[2]}</td>
+              <td className="p-3 font-medium text-brand">{row[2]}</td>
             </tr>
           ))}
         </tbody>
@@ -148,7 +148,7 @@ const PersonalVaultTerms = () => {
               </p>
             </div>
 
-            <div className="policy bg-primary/5 rounded-2xl p-8 shadow-lg border-2 border-primary/30">
+            <div className="policy bg-accent/50 rounded-2xl p-8 shadow-lg border-2 border-foreground/15">
               <h6 className="text-xl font-semibold text-foreground mb-4">6. No Pre-Liquidation</h6>
               <p className="text-foreground font-medium mb-4">
                 Funds are strictly locked for the full tenor. Pre-liquidation, partial withdrawal,
@@ -263,11 +263,11 @@ const PersonalVaultTerms = () => {
                     </tr>
                     <tr className="border-b">
                       <td className="p-3 font-semibold text-foreground">Email</td>
-                      <td className="p-3"><a href="mailto:support@pennytree.com" className="text-primary hover:underline">support@pennytree.com</a></td>
+                      <td className="p-3"><a href="mailto:support@pennytree.com" className="text-brand hover:underline">support@pennytree.com</a></td>
                     </tr>
                     <tr>
                       <td className="p-3 font-semibold text-foreground">Website</td>
-                      <td className="p-3"><a href="https://www.mypennytree.com" className="text-primary hover:underline">www.mypennytree.com</a></td>
+                      <td className="p-3"><a href="https://www.mypennytree.com" className="text-brand hover:underline">www.mypennytree.com</a></td>
                     </tr>
                   </tbody>
                 </table>
