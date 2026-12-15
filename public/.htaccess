@@ -1,0 +1,15 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Send www.mypennytree.com to mypennytree.com (permanent redirect, keeps the path)
+  RewriteCond %{HTTP_HOST} ^www\.mypennytree\.com$ [NC]
+  RewriteRule ^(.*)$ https://mypennytree.com/$1 [R=301,L]
+
+  # Single-page app routing: serve real files, send everything else to index.html
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME} !-l
+  RewriteRule ^.*$ /index.html [QSA,L]
+</IfModule>
